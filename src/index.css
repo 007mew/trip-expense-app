@@ -1,0 +1,141 @@
+/* src/index.css — Manual utility/theme sheet to replace Tailwind */
+
+/* --- Basic reset & variables --- */
+:root{
+  --bg: #f8fafc;          /* light background for app container */
+  --panel: #ffffff;       /* panels/cards */
+  --muted: #6b7280;       /* muted text */
+  --text: #0f172a;        /* main text */
+  --accent: #4f46e5;      /* primary accent */
+  --accent-2: #06b6d4;    /* secondary accent */
+  --success: #10b981;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --radius: 8px;
+  --shadow: 0 6px 18px rgba(15,23,42,0.06);
+  --container-max: 1200px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Oxygen Mono', monospace;
+  --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --gap: 16px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+*,*:before,*:after{box-sizing:inherit}
+html,body,#root{height:100%;margin:0;font-family:var(--ui-font);color:var(--text);background:var(--bg)}
+
+/* --- Layout utilities used in the app --- */
+.min-h-screen{min-height:100vh}
+.bg-gray-50{background:var(--bg)}
+.bg-white{background:var(--panel)}
+.p-6{padding:24px}
+.p-4{padding:16px}
+.p-3{padding:12px}
+.p-2{padding:8px}
+.rounded{border-radius:var(--radius)}
+.rounded-lg{border-radius:12px}
+.shadow{box-shadow:var(--shadow)}
+.text-sm{font-size:0.875rem}
+.text-xs{font-size:0.75rem}
+.text-lg{font-size:1.125rem}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.text-gray-600{color:var(--muted)}
+.text-gray-500{color: #94a3b8}
+.text-gray-400{color:#9ca3af}
+.text-2xl{font-size:1.5rem}
+.text-left{text-align:left}
+.text-center{text-align:center}
+.max-w-6xl{max-width:var(--container-max); width:100%}
+.mx-auto{margin-left:auto;margin-right:auto}
+.mb-6{margin-bottom:24px}
+.mb-4{margin-bottom:16px}
+.mb-3{margin-bottom:12px}
+.mt-2{margin-top:8px}
+.mt-3{margin-top:12px}
+.mt-6{margin-top:24px}
+.flex{display:flex}
+.grid{display:grid}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-3{gap:12px}
+.gap-2{gap:8px}
+.gap-4{gap:16px}
+.flex-1{flex:1}
+.min-w-\[160px\]{min-width:160px}
+.col-span-2{grid-column:span 2}
+.lg\\:col-span-2{grid-column:span 2}
+
+/* responsive grid used in App (simple fallback) */
+@media(min-width:1024px){
+  .lg\\:grid-cols-3{grid-template-columns:repeat(3,1fr)}
+  .lg\\:col-span-2{grid-column:span 2}
+}
+
+/* Simple nav button styles */
+button {
+  cursor: pointer;
+  border-radius:6px;
+  border:1px solid transparent;
+  padding:6px 12px;
+  background:transparent;
+  color:var(--text);
+}
+button.border{border:1px solid #e6e9ee}
+button.bg-indigo-600, .btn-primary {
+  background:var(--accent);
+  color:white;
+  border-color:transparent;
+  padding:8px 14px;
+  border-radius:8px;
+}
+button.text-red-600{color:var(--danger)}
+
+/* Inputs & selects */
+input[type="date"], input[type="text"], textarea, select {
+  border:1px solid #e6e9ee;
+  padding:8px 10px;
+  border-radius:6px;
+  font-size:0.95rem;
+  width:100%;
+  background:white;
+  color:var(--text);
+}
+textarea { resize:vertical; min-height:60px; }
+
+/* Table */
+table{width:100%;border-collapse:collapse}
+table th, table td{padding:8px;text-align:left;border-bottom:1px solid #eef2f6;font-size:0.95rem}
+
+/* Small UI components */
+.card{background:var(--panel); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px}
+.quick-actions button{display:block;width:100%;text-align:left;padding:10px;border-radius:8px;border:1px solid #eef2f6;background:white;margin-bottom:8px}
+
+/* Tiny helpers */
+.hidden{display:none}
+.m-auto{margin:auto}
+.self-center{align-self:center}
+.text-muted{color:var(--muted)}
+
+/* Badge for category colors (simple) */
+.badge { display:inline-block;padding:4px 8px;border-radius:999px;background:#f3f4f6;color:var(--text);font-size:0.75rem;border:1px solid #e6e9ee }
+
+/* Chart container fallback */
+.h-48{height:192px}
+.h-56{height:224px}
+
+/* Responsive utilities used in layout */
+@media (max-width:768px){
+  .md\\:grid-cols-3{grid-template-columns:repeat(1,1fr)}
+  .md\\:grid-cols-2{grid-template-columns:repeat(1,1fr)}
+}
+
+/* Minor interactive styles used in the app */
+.table-actions button{margin-right:6px}
+
+/* Footer small text */
+footer{color:var(--muted);font-size:0.85rem;margin-top:20px;text-align:center}
+
+/* Ensure forms and controls look consistent */
+select, input, textarea { outline: none; }
+select:focus, input:focus, textarea:focus { box-shadow:0 0 0 3px rgba(79,70,229,0.08); border-color:rgba(79,70,229,0.6) }
